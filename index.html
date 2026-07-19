@@ -316,6 +316,9 @@ document.addEventListener('DOMContentLoaded', async function() {
     // createElement so they execute, awaiting onload for src scripts to
     // preserve ordering (React before ReactDOM before Babel before text/babel).
     const doc = new DOMParser().parseFromString(template, 'text/html');
+    const layoutStyle = doc.createElement('style');
+    layoutStyle.textContent = '@media (min-width:1440px){nav>div:last-child,#top,#top~section,#top~footer{width:calc(100% - 96px)!important;max-width:1800px!important}}';
+    doc.head.appendChild(layoutStyle);
     document.documentElement.replaceWith(doc.documentElement);
 
     // Resolve page-frame markers: mint this document's own blob for each
