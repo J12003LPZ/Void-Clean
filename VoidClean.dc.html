@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+<template id="__bundler_thumbnail" data-bg-color="#0a0705">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#0a0705"/>
+    <circle cx="600" cy="400" r="230" fill="none" stroke="#f26a1b" stroke-width="46" opacity="0.9"/>
+    <circle cx="600" cy="400" r="230" fill="none" stroke="#ff8a3d" stroke-width="46" stroke-dasharray="360 1100" stroke-linecap="round"/>
+    <circle cx="600" cy="400" r="120" fill="#0a0705"/>
+    <text x="600" y="720" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-weight="700" font-size="72" fill="#f3ede6">VoidClean</text>
+  </svg>
+</template>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:#0a0705;color:#f3ede6;font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  a{color:#ff8a3d;text-decoration:none;}
+  a:hover{color:#ffa866;}
+  ::selection{background:rgba(242,106,27,.35);color:#fff;}
+  @keyframes vc-spin{to{transform:rotate(360deg);}}
+  @keyframes vc-spinRev{to{transform:rotate(-360deg);}}
+  @keyframes vc-breathe{0%,100%{transform:scale(1);filter:brightness(1);}50%{transform:scale(1.035);filter:brightness(1.12);}}
+  @keyframes vc-float{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+  @keyframes vc-floatSlow{0%,100%{transform:translateY(0) rotate(-3deg);}50%{transform:translateY(-20px) rotate(3deg);}}
+  @keyframes vc-suck{0%{transform:translate(0,0) scale(1) rotate(0);opacity:0;}12%{opacity:1;}70%{opacity:.95;}100%{transform:translate(var(--sx),var(--sy)) scale(.15) rotate(220deg);opacity:0;}}
+  @keyframes vc-twinkle{0%,100%{opacity:.15;transform:scale(.7);}50%{opacity:1;transform:scale(1.1);}}
+  @keyframes vc-pulseRing{0%{transform:scale(.85);opacity:.55;}70%{opacity:0;}100%{transform:scale(1.5);opacity:0;}}
+  @keyframes vc-glowShift{0%,100%{opacity:.5;}50%{opacity:.9;}}
+  @keyframes vc-marquee{to{transform:translateX(-50%);}}
+  @keyframes vc-drift{0%{transform:translateY(0) scale(1);opacity:0;}12%{opacity:var(--o);}88%{opacity:var(--o);}100%{transform:translateY(-130px) scale(1.4);opacity:0;}}
+  @keyframes vc-arrow{to{background-position:12px 0;}}
+  @keyframes vc-shimmer{0%{transform:translateX(-160%) skewX(-18deg);}100%{transform:translateX(360%) skewX(-18deg);}}
+  [data-tiltwrap]{transition:transform .3s cubic-bezier(.16,1,.3,1);transform-style:preserve-3d;will-change:transform;}
+  [data-magnetic]{will-change:transform;}
+</style>
+</helmet>
+<div ref="{{ rootRef }}" style="position:relative;width:100%;overflow:hidden;background:radial-gradient(120% 80% at 70% -5%, #1a0f07 0%, #0a0705 55%);">
+
+  <!-- ambient grain glow -->
+  <div data-amb style="position:absolute;top:-10%;right:-5%;width:60vw;height:60vw;max-width:900px;max-height:900px;background:radial-gradient(circle, rgba(242,106,27,.10) 0%, transparent 65%);pointer-events:none;filter:blur(10px);"></div>
+  <!-- floating embers -->
+  <div data-particles style="position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden;"></div>
+
+  <!-- ============ NAV ============ -->
+  <nav style="position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(10,7,5,.72);border-bottom:1px solid rgba(242,106,27,.12);">
+    <div data-progress style="position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,#ff8a3d,#f26a1b);box-shadow:0 0 10px rgba(242,106,27,.7);transition:width .1s linear;"></div>
+    <div style="max-width:1200px;margin:0 auto;padding:16px 26px;display:flex;align-items:center;gap:34px;">
+      <a href="#top" style="display:flex;align-items:center;gap:11px;color:#f3ede6;font-family:'Poppins';font-weight:700;font-size:20px;letter-spacing:-.02em;">
+        <span style="position:relative;width:26px;height:26px;border-radius:50%;background:conic-gradient(from 0deg,#ff8a3d,#f26a1b,#8a3608,#ff8a3d);display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 16px rgba(242,106,27,.5);animation:vc-spin 8s linear infinite;"><span style="width:9px;height:9px;border-radius:50%;background:#0a0705;"></span></span>
+        VoidClean
+      </a>
+      <div style="display:flex;gap:28px;margin-left:8px;flex:1;">
+        <a href="#dashboard" style="color:#c9beb3;font-size:15px;font-weight:500;" style-hover="color:#fff;">Product</a>
+        <a href="#features" style="color:#c9beb3;font-size:15px;font-weight:500;" style-hover="color:#fff;">Features</a>
+        <a href="#pricing" style="color:#c9beb3;font-size:15px;font-weight:500;" style-hover="color:#fff;">Pricing</a>
+        <a href="#security" style="color:#c9beb3;font-size:15px;font-weight:500;" style-hover="color:#fff;">Security</a>
+        <a href="#download" style="color:#c9beb3;font-size:15px;font-weight:500;" style-hover="color:#fff;">Download</a>
+      </div>
+      <a href="#download" style="color:#c9beb3;font-size:15px;font-weight:500;" style-hover="color:#fff;">Sign In</a>
+      <a href="#download" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#ff8a3d,#f26a1b);color:#150a03;font-weight:700;font-size:14.5px;padding:11px 20px;border-radius:11px;box-shadow:0 8px 22px rgba(242,106,27,.35);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s;" style-hover="transform:translateY(-2px);box-shadow:0 12px 30px rgba(242,106,27,.55);">Download for Free</a>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section id="top" style="max-width:1200px;margin:0 auto;padding:80px 26px 88px;display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center;">
+    <div>
+      <h1 data-reveal style="opacity:0;transform:translateY(30px);transition:all .9s cubic-bezier(.16,1,.3,1);font-family:'Poppins';font-weight:800;font-size:clamp(40px,5.2vw,68px);line-height:1.02;letter-spacing:-.03em;margin:0 0 22px;">Reclaim your space. <span style="color:#f26a1b;">Black Hole the junk.</span></h1>
+      <p data-reveal style="opacity:0;transform:translateY(30px);transition:all .9s cubic-bezier(.16,1,.3,1) .08s;color:#b6a99d;font-size:18px;line-height:1.6;max-width:440px;margin:0 0 30px;">Scan your device, identify junk and unnecessary files, and safely remove them. More space. Better performance. Total control.</p>
+      <div data-reveal style="opacity:0;transform:translateY(30px);transition:all .9s cubic-bezier(.16,1,.3,1) .16s;display:flex;gap:14px;flex-wrap:wrap;margin-bottom:20px;">
+        <a href="#download" style="display:inline-flex;align-items:center;gap:9px;background:linear-gradient(180deg,#ff8a3d,#f26a1b);color:#150a03;font-weight:700;font-size:16px;padding:15px 26px;border-radius:13px;box-shadow:0 10px 30px rgba(242,106,27,.4);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s;" style-hover="transform:translateY(-3px);box-shadow:0 16px 40px rgba(242,106,27,.6);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>Download for Free</a>
+        <a href="#dashboard" style="display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.04);border:1px solid rgba(242,106,27,.28);color:#f3ede6;font-weight:600;font-size:16px;padding:15px 24px;border-radius:13px;transition:all .25s cubic-bezier(.16,1,.3,1);" style-hover="background:rgba(242,106,27,.12);border-color:rgba(242,106,27,.6);transform:translateY(-3px);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#f26a1b" stroke="none"><path d="M8 5v14l11-7z"/></svg>See How It Works</a>
+      </div>
+      <div data-reveal style="opacity:0;transform:translateY(30px);transition:all .9s cubic-bezier(.16,1,.3,1) .24s;display:flex;align-items:center;gap:20px;flex-wrap:wrap;color:#8a7f74;font-size:14px;">
+        <span>Available for</span>
+        <span style="display:flex;align-items:center;gap:7px;color:#c9beb3;font-weight:600;"><svg width="15" height="15" viewBox="0 0 24 24" fill="#f26a1b"><path d="M3 5.5 10 4.5v7H3zM11 4.3 21 3v8.5H11zM3 12.5h7v7L3 18.5zM11 12.5h10V21l-10-1.3z"/></svg>Windows</span>
+        <span style="display:flex;align-items:center;gap:7px;color:#c9beb3;font-weight:600;"><svg width="15" height="15" viewBox="0 0 24 24" fill="#f26a1b"><path d="M16.4 12.8c0-2 1.6-3 1.7-3-.9-1.4-2.4-1.5-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.2 2-1.4 2.4-.4 6 1 8 .6 1 1.4 2 2.4 2 .9 0 1.3-.6 2.4-.6s1.4.6 2.4.6c1 0 1.7-.9 2.3-1.9.7-1 1-2 1-2.1 0 0-1.9-.8-1.9-2.9zM14.5 6.4c.5-.6.9-1.5.8-2.4-.8 0-1.7.5-2.2 1.2-.5.5-.9 1.4-.8 2.3.9.1 1.8-.5 2.2-1.1z"/></svg>macOS</span>
+        <span style="display:flex;align-items:center;gap:7px;color:#c9beb3;font-weight:600;"><svg width="15" height="15" viewBox="0 0 24 24" fill="#f26a1b"><rect x="6" y="2" width="12" height="20" rx="2.5"/></svg>iOS</span>
+        <span style="display:flex;align-items:center;gap:7px;color:#c9beb3;font-weight:600;"><svg width="15" height="15" viewBox="0 0 24 24" fill="#f26a1b"><path d="M6 9h12v9a1 1 0 0 1-1 1h-1v3h-2v-3H10v3H8v-3H7a1 1 0 0 1-1-1zM4 9h1v6H4zM19 9h1v6h-1zM7.5 3l-1-1.6.7-.4 1.1 1.7A5.9 5.9 0 0 1 15.7 2.7l1.1-1.7.7.4L16.5 3A5.6 5.6 0 0 1 18 7H6a5.6 5.6 0 0 1 1.5-4z"/></svg>Android</span>
+      </div>
+    </div>
+
+    <!-- black hole visual -->
+    <div data-reveal style="opacity:0;transform:scale(.9);transition:all 1.1s cubic-bezier(.16,1,.3,1) .1s;position:relative;aspect-ratio:1;width:100%;max-width:540px;justify-self:end;">
+      <div data-glow style="position:absolute;inset:0;background:radial-gradient(circle,rgba(242,106,27,.28) 0%,transparent 62%);filter:blur(24px);animation:vc-glowShift 5s ease-in-out infinite;"></div>
+      <video data-hero src="assets/blackhole.webm" autoplay muted loop playsinline alt="Black hole absorbing files" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:vc-breathe 8s ease-in-out infinite;"></video>
+      <!-- junk chips sucked in -->
+      <div style="position:absolute;left:2%;top:8%;--sx:210px;--sy:150px;animation:vc-suck 5s ease-in 0s infinite;">
+        <div style="display:flex;align-items:center;gap:6px;background:rgba(24,17,12,.9);border:1px solid rgba(242,106,27,.3);padding:6px 10px;border-radius:9px;font-size:11px;font-family:'DM Sans';color:#e8ddce;box-shadow:0 6px 18px rgba(0,0,0,.5);"><span style="width:6px;height:6px;border-radius:2px;background:#ff8a3d;"></span>cache.tmp</div>
+      </div>
+      <div style="position:absolute;right:0;top:20%;--sx:-180px;--sy:110px;animation:vc-suck 5.6s ease-in 1.1s infinite;">
+        <div style="display:flex;align-items:center;gap:6px;background:rgba(24,17,12,.9);border:1px solid rgba(242,106,27,.3);padding:6px 10px;border-radius:9px;font-size:11px;color:#e8ddce;box-shadow:0 6px 18px rgba(0,0,0,.5);"><span style="width:6px;height:6px;border-radius:2px;background:#ff8a3d;"></span>old.log</div>
+      </div>
+      <div style="position:absolute;left:6%;bottom:14%;--sx:180px;--sy:-120px;animation:vc-suck 6.2s ease-in 2s infinite;">
+        <div style="display:flex;align-items:center;gap:6px;background:rgba(24,17,12,.9);border:1px solid rgba(242,106,27,.3);padding:6px 10px;border-radius:9px;font-size:11px;color:#e8ddce;box-shadow:0 6px 18px rgba(0,0,0,.5);"><span style="width:6px;height:6px;border-radius:2px;background:#ff8a3d;"></span>dup_2.zip</div>
+      </div>
+      <div style="position:absolute;right:4%;bottom:22%;--sx:-160px;--sy:-90px;animation:vc-suck 5.3s ease-in 3s infinite;">
+        <div style="display:flex;align-items:center;gap:6px;background:rgba(24,17,12,.9);border:1px solid rgba(242,106,27,.3);padding:6px 10px;border-radius:9px;font-size:11px;color:#e8ddce;box-shadow:0 6px 18px rgba(0,0,0,.5);"><span style="width:6px;height:6px;border-radius:2px;background:#ff8a3d;"></span>temp.dat</div>
+      </div>
+      <!-- recover badge -->
+      <div style="position:absolute;left:-6%;bottom:-2%;background:rgba(14,9,6,.85);backdrop-filter:blur(8px);border:1px solid rgba(242,106,27,.35);border-radius:50%;width:118px;height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 12px 40px rgba(242,106,27,.3);animation:vc-float 6s ease-in-out infinite;">
+        <span style="color:#8a7f74;font-size:10px;">Recover up to</span>
+        <span style="font-family:'Poppins';font-weight:800;font-size:30px;line-height:1;color:#ff8a3d;"><span data-count="hero">0</span><span style="font-size:14px;">GB</span></span>
+        <span style="color:#8a7f74;font-size:10px;">of space</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRUST BAR ============ -->
+  <section style="max-width:1200px;margin:48px auto 0;padding:0 26px;">
+    <div data-reveal style="opacity:0;transform:translateY(30px);transition:all .9s cubic-bezier(.16,1,.3,1);background:#120d0a;border:1px solid rgba(242,106,27,.12);border-radius:18px;padding:24px 30px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;align-items:center;">
+      <div style="border-right:1px solid rgba(255,255,255,.06);padding-right:20px;">
+        <div style="display:flex;align-items:center;gap:8px;"><span style="font-family:'Poppins';font-weight:700;font-size:15px;">Excellent</span>
+          <span style="display:flex;gap:2px;">
+            <span style="width:16px;height:16px;background:#00b67a;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:11px;">★</span>
+            <span style="width:16px;height:16px;background:#00b67a;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:11px;">★</span>
+            <span style="width:16px;height:16px;background:#00b67a;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:11px;">★</span>
+            <span style="width:16px;height:16px;background:#00b67a;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:11px;">★</span>
+            <span style="width:16px;height:16px;background:#00b67a;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:11px;">★</span>
+          </span>
+          <span style="color:#c9beb3;font-size:13px;">4.8 out of 5</span></div>
+        <div style="color:#8a7f74;font-size:13px;margin-top:6px;">★ Trustpilot</div>
+      </div>
+      <div style="border-right:1px solid rgba(255,255,255,.06);padding-right:20px;">
+        <div style="color:#c9beb3;font-size:14px;font-weight:600;">Loved by millions</div>
+        <div style="color:#8a7f74;font-size:13px;margin:6px 0 8px;">across the world</div>
+        <div style="display:flex;align-items:center;">
+          <span style="width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#f26a1b,#8a3608);border:2px solid #120d0a;"></span>
+          <span style="width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#ff8a3d,#a53f08);border:2px solid #120d0a;margin-left:-8px;"></span>
+          <span style="width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#d4560f,#6b2a06);border:2px solid #120d0a;margin-left:-8px;"></span>
+          <span style="width:26px;height:26px;border-radius:50%;background:#241a12;border:2px solid #120d0a;margin-left:-8px;display:inline-flex;align-items:center;justify-content:center;color:#ff8a3d;font-size:10px;font-weight:700;">+2M</span>
+        </div>
+      </div>
+      <div style="border-right:1px solid rgba(255,255,255,.06);padding-right:20px;">
+        <div style="color:#c9beb3;font-size:14px;font-weight:600;">Works on <span style="color:#ff8a3d;">10M+</span></div>
+        <div style="color:#8a7f74;font-size:13px;margin:6px 0 10px;">devices worldwide</div>
+        <div style="display:flex;gap:8px;color:#6b5f54;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="13" rx="1.5"/><path d="M8 20h8"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="15" rx="1.5"/></svg><svg width="14" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="2" width="12" height="20" rx="2.5"/></svg></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span style="color:#ff8a3d;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <div><div style="color:#c9beb3;font-size:14px;font-weight:600;">Your data stays yours</div><div style="color:#8a7f74;font-size:13px;margin-top:4px;">100% private. Never sold.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section style="max-width:1200px;margin:100px auto 0;padding:0 26px;">
+    <div data-reveal style="opacity:0;transform:translateY(30px);transition:all .9s cubic-bezier(.16,1,.3,1);">
+      <div style="text-align:center;max-width:620px;margin:0 auto 56px;">
+        <div style="display:inline-flex;align-items:center;gap:10px;font-family:'Poppins';font-weight:700;font-size:12px;letter-spacing:.18em;color:#f26a1b;text-transform:uppercase;margin-bottom:16px;"><span style="width:24px;height:1.5px;background:#f26a1b;"></span>How it works<span style="width:24px;height:1.5px;background:#f26a1b;"></span></div>
+        <h2 style="font-family:'Poppins';font-weight:700;font-size:40px;line-height:1.08;letter-spacing:-.03em;margin:0;">Three simple steps to a cleaner device</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:28px;align-items:start;max-width:1040px;margin:0 auto;">
+        <div style="display:flex;gap:16px;">
+          <span style="position:relative;flex-shrink:0;width:56px;height:56px;border-radius:50%;border:1.5px solid rgba(242,106,27,.4);display:inline-flex;align-items:center;justify-content:center;color:#ff8a3d;" style-after="content:'';position:absolute;inset:-2px;border-radius:50%;border:1.5px solid rgba(242,106,27,.55);animation:vc-pulseRing 2.6s ease-out infinite;"><span style="position:absolute;top:-6px;left:-6px;width:20px;height:20px;border-radius:50%;background:#f26a1b;color:#150a03;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;font-family:'Poppins';">1</span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+          <div><div style="font-family:'Poppins';font-weight:600;font-size:17px;margin-bottom:6px;">Scan</div><div style="color:#8a7f74;font-size:14px;line-height:1.55;">Deep scan your device to find junk, cache, duplicates, logs, and more.</div></div>
+        </div>
+        <div style="align-self:center;display:flex;align-items:center;color:#f26a1b;"><span style="width:58px;height:3px;border-radius:2px;background-image:linear-gradient(90deg,#f26a1b 45%,transparent 45%);background-size:12px 3px;animation:vc-arrow .6s linear infinite;"></span><span style="margin-left:-1px;font-size:15px;line-height:1;">►</span></div>
+        <div style="display:flex;gap:16px;">
+          <span style="position:relative;flex-shrink:0;width:56px;height:56px;border-radius:50%;border:1.5px solid rgba(242,106,27,.4);display:inline-flex;align-items:center;justify-content:center;color:#ff8a3d;" style-after="content:'';position:absolute;inset:-2px;border-radius:50%;border:1.5px solid rgba(242,106,27,.55);animation:vc-pulseRing 2.6s ease-out infinite;"><span style="position:absolute;top:-6px;left:-6px;width:20px;height:20px;border-radius:50%;background:#f26a1b;color:#150a03;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;font-family:'Poppins';">2</span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span>
+          <div><div style="font-family:'Poppins';font-weight:600;font-size:17px;margin-bottom:6px;">Review</div><div style="color:#8a7f74;font-size:14px;line-height:1.55;">Review found items safely. You're in control of what gets removed.</div></div>
+        </div>
+        <div style="align-self:center;display:flex;align-items:center;color:#f26a1b;"><span style="width:58px;height:3px;border-radius:2px;background-image:linear-gradient(90deg,#f26a1b 45%,transparent 45%);background-size:12px 3px;animation:vc-arrow .6s linear infinite;"></span><span style="margin-left:-1px;font-size:15px;line-height:1;">►</span></div>
+        <div style="display:flex;gap:16px;">
+          <span style="position:relative;flex-shrink:0;width:56px;height:56px;border-radius:50%;border:1.5px solid rgba(242,106,27,.4);display:inline-flex;align-items:center;justify-content:center;color:#ff8a3d;" style-after="content:'';position:absolute;inset:-2px;border-radius:50%;border:1.5px solid rgba(242,106,27,.55);animation:vc-pulseRing 2.6s ease-out infinite;"><span style="position:absolute;top:-6px;left:-6px;width:20px;height:20px;border-radius:50%;background:#f26a1b;color:#150a03;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;font-family:'Poppins';">3</span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span>
+          <div><div style="font-family:'Poppins';font-weight:600;font-size:17px;margin-bottom:6px;">Clean</div><div style="color:#8a7f74;font-size:14px;line-height:1.55;">Remove junk with one click and watch your storage space come back.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DASHBOARD ============ -->
+  <section id="dashboard" style="max-width:1200px;margin:100px auto 0;padding:0 26px;">
+    <div data-reveal data-anim="scan" style="opacity:0;transform:translateY(30px);transition:all .9s cubic-bezier(.16,1,.3,1);background:linear-gradient(160deg,#120d0a,#0c0806);border:1px solid rgba(242,106,27,.12);border-radius:24px;padding:56px;display:grid;grid-template-columns:.85fr 1.5fr .85fr;gap:44px;align-items:center;">
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:8px;font-family:'Poppins';font-weight:700;font-size:12px;letter-spacing:.18em;color:#f26a1b;text-transform:uppercase;margin-bottom:16px;"><span style="width:22px;height:1.5px;background:#f26a1b;"></span>The app</div>
+        <h2 style="font-family:'Poppins';font-weight:700;font-size:34px;line-height:1.08;letter-spacing:-.03em;margin:0 0 16px;">Powerful. Beautiful. Easy to use.</h2>
+        <p style="color:#8a7f74;font-size:15px;line-height:1.6;">A clean and modern experience that makes storage cleanup simple and satisfying.</p>
+      </div>
+
+      <!-- laptop mock -->
+      <div style="position:relative;">
+        <div style="background:#0a0705;border:1px solid rgba(242,106,27,.18);border-radius:16px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.6);">
+          <div style="display:flex;">
+            <div style="width:120px;background:#0d0906;border-right:1px solid rgba(255,255,255,.05);padding:16px 12px;font-size:12px;">
+              <div style="display:flex;align-items:center;gap:7px;font-family:'Poppins';font-weight:700;font-size:13px;margin-bottom:16px;"><span style="width:14px;height:14px;border-radius:50%;background:conic-gradient(from 0deg,#ff8a3d,#8a3608);"></span>VoidClean</div>
+              <div style="display:flex;align-items:center;gap:8px;color:#150a03;background:#f26a1b;padding:8px 9px;border-radius:8px;font-weight:600;margin-bottom:5px;">Overview</div>
+              <div style="color:#7a6f64;padding:8px 9px;">Junk Files</div>
+              <div style="color:#7a6f64;padding:8px 9px;">Duplicates</div>
+              <div style="color:#7a6f64;padding:8px 9px;">Large Files</div>
+              <div style="color:#7a6f64;padding:8px 9px;">Apps</div>
+              <div style="color:#7a6f64;padding:8px 9px;">Privacy</div>
+              <div style="color:#7a6f64;padding:8px 9px;">Settings</div>
+            </div>
+            <div style="flex:1;padding:22px 24px;">
+              <div style="color:#8a7f74;font-size:12px;">Scan Complete</div>
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                <div>
+                  <div style="font-family:'Poppins';font-weight:800;font-size:40px;line-height:1;margin:4px 0;"><span data-count="scan">0.0</span><span style="font-size:18px;"> GB</span></div>
+                  <div style="color:#8a7f74;font-size:12px;margin-bottom:18px;">of junk found</div>
+                  <div style="display:flex;flex-direction:column;gap:9px;font-size:12.5px;">
+                    <div style="display:flex;justify-content:space-between;gap:24px;"><span style="display:flex;align-items:center;gap:8px;color:#c9beb3;"><span style="width:8px;height:8px;border-radius:50%;background:#ff8a3d;"></span>Cache Files</span><span style="color:#8a7f74;">8.7 GB</span></div>
+                    <div style="display:flex;justify-content:space-between;gap:24px;"><span style="display:flex;align-items:center;gap:8px;color:#c9beb3;"><span style="width:8px;height:8px;border-radius:50%;background:#f26a1b;"></span>Logs &amp; Junk</span><span style="color:#8a7f74;">5.6 GB</span></div>
+                    <div style="display:flex;justify-content:space-between;gap:24px;"><span style="display:flex;align-items:center;gap:8px;color:#c9beb3;"><span style="width:8px;height:8px;border-radius:50%;background:#d4560f;"></span>Duplicates</span><span style="color:#8a7f74;">4.3 GB</span></div>
+                    <div style="display:flex;justify-content:space-between;gap:24px;"><span style="display:flex;align-items:center;gap:8px;color:#c9beb3;"><span style="width:8px;height:8px;border-radius:50%;background:#a53f08;"></span>Temp Files</span><span style="color:#8a7f74;">3.2 GB</span></div>
+                    <div style="display:flex;justify-content:space-between;gap:24px;"><span style="display:flex;align-items:center;gap:8px;color:#c9beb3;"><span style="width:8px;height:8px;border-radius:50%;background:#6b2a06;"></span>Other</span><span style="color:#8a7f74;">1.8 GB</span></div>
+                  </div>
+                </div>
+                <div style="position:relative;width:150px;height:150px;flex-shrink:0;">
+                  <svg width="150" height="150" viewBox="0 0 120 120" style="transform:rotate(0);">
+                    <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="13"/>
+                    <circle data-arc cx="60" cy="60" r="52" fill="none" stroke="#ff8a3d" stroke-width="13" stroke-linecap="butt" transform="rotate(-90 60 60)" style="stroke-dasharray:120.4 326.7;stroke-dashoffset:120.4;transition:stroke-dashoffset 1.1s cubic-bezier(.16,1,.3,1);"/>
+                    <circle data-arc cx="60" cy="60" r="52" fill="none" stroke="#f26a1b" stroke-width="13" stroke-linecap="butt" transform="rotate(42.7 60 60)" style="stroke-dasharray:77.5 326.7;stroke-dashoffset:77.5;transition:stroke-dashoffset 1.1s cubic-bezier(.16,1,.3,1);"/>
+                    <circle data-arc cx="60" cy="60" r="52" fill="none" stroke="#d4560f" stroke-width="13" stroke-linecap="butt" transform="rotate(128.1 60 60)" style="stroke-dasharray:59.5 326.7;stroke-dashoffset:59.5;transition:stroke-dashoffset 1.1s cubic-bezier(.16,1,.3,1);"/>
+                    <circle data-arc cx="60" cy="60" r="52" fill="none" stroke="#a53f08" stroke-width="13" stroke-linecap="butt" transform="rotate(193.7 60 60)" style="stroke-dasharray:44.3 326.7;stroke-dashoffset:44.3;transition:stroke-dashoffset 1.1s cubic-bezier(.16,1,.3,1);"/>
+                    <circle data-arc cx="60" cy="60" r="52" fill="none" stroke="#6b2a06" stroke-width="13" stroke-linecap="butt" transform="rotate(242.5 60 60)" style="stroke-dasharray:24.9 326.7;stroke-dashoffset:24.9;transition:stroke-dashoffset 1.1s cubic-bezier(.16,1,.3,1);"/>
+                  </svg>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:flex-end;margin-top:12px;"><span style="background:linear-gradient(180deg,#ff8a3d,#f26a1b);color:#150a03;font-weight:700;font-size:12.5px;padding:9px 18px;border-radius:9px;">Review &amp; Clean</span></div>
+            </div>
+          </div>
+        </div>
+        <!-- phone overlap -->
+        <div style="position:absolute;right:-14px;bottom:-24px;width:118px;background:#0a0705;border:1px solid rgba(242,106,27,.25);border-radius:18px;padding:12px 11px;box-shadow:0 20px 50px rgba(0,0,0,.7);animation:vc-float 6s ease-in-out infinite;">
+          <div style="text-align:center;color:#8a7f74;font-size:9px;margin-bottom:4px;">Scan Complete</div>
+          <div style="text-align:center;font-family:'Poppins';font-weight:800;font-size:22px;">23.6<span style="font-size:10px;"> GB</span></div>
+          <div style="text-align:center;color:#8a7f74;font-size:8px;margin-bottom:8px;">of junk found</div>
+          <div style="height:1px;background:rgba(255,255,255,.06);margin-bottom:8px;"></div>
+          <div style="display:flex;justify-content:center;margin-top:6px;"><span style="background:linear-gradient(180deg,#ff8a3d,#f26a1b);color:#150a03;font-weight:700;font-size:9px;padding:6px 16px;border-radius:7px;">Clean Now</span></div>
+        </div>
+      </div>
+
+      <!-- feature bullets -->
+      <div style="display:flex;flex-direction:column;gap:22px;">
+        <div style="display:flex;gap:13px;"><span style="color:#ff8a3d;flex-shrink:0;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><div><div style="font-family:'Poppins';font-weight:600;font-size:15px;">Smart Scan Engine</div><div style="color:#8a7f74;font-size:13px;margin-top:3px;">Deep &amp; intelligent scanning</div></div></div>
+        <div style="display:flex;gap:13px;"><span style="color:#ff8a3d;flex-shrink:0;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></span><div><div style="font-family:'Poppins';font-weight:600;font-size:15px;">Safe &amp; Secure</div><div style="color:#8a7f74;font-size:13px;margin-top:3px;">Never deletes important files.</div></div></div>
+        <div style="display:flex;gap:13px;"><span style="color:#ff8a3d;flex-shrink:0;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span><div><div style="font-family:'Poppins';font-weight:600;font-size:15px;">Real-time Results</div><div style="color:#8a7f74;font-size:13px;margin-top:3px;">See what you can clean</div></div></div>
+        <div style="display:flex;gap:13px;"><span style="color:#ff8a3d;flex-shrink:0;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><div><div style="font-family:'Poppins';font-weight:600;font-size:15px;">One-click Clean</div><div style="color:#8a7f74;font-size:13px;margin-top:3px;">Quick. Safe. Effective.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section id="features" style="max-width:1200px;margin:100px auto 0;padding:0 26px;">
+    <div data-reveal style="opacity:0;transform:translateY(30px);transition:all .9s cubic-bezier(.16,1,.3,1);padding:0;display:grid;grid-template-columns:.8fr 2fr;gap:60px;align-items:start;">
+      <div style="position:sticky;top:96px;">
+        <div style="display:inline-flex;align-items:center;gap:8px;font-family:'Poppins';font-weight:700;font-size:12px;letter-spacing:.18em;color:#f26a1b;text-transform:uppercase;margin-bottom:16px;"><span style="width:22px;height:1.5px;background:#f26a1b;"></span>Features</div>
+        <h2 style="font-family:'Poppins';font-weight:700;font-size:34px;line-height:1.12;letter-spacing:-.03em;margin:0 0 16px;">Everything you need to keep your device clean</h2>
+        <p style="color:#8a7f74;font-size:14px;line-height:1.6;margin:0 0 8px;">Advanced tools. Total control. More space for what matters.</p>
+        <a href="#pricing" style="display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;margin-top:10px;">Explore All Features →</a>
+      </div>
+      <div data-tiltgroup style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;">
+        <div data-reveal style="opacity:0;transform:translateY(24px);transition:all .7s cubic-bezier(.16,1,.3,1);background:#151009;border:1px solid rgba(242,106,27,.12);border-radius:14px;padding:18px;" style-hover="transform:translateY(-6px);border-color:rgba(242,106,27,.4);box-shadow:0 14px 32px rgba(242,106,27,.14);"><span style="display:inline-flex;color:#ff8a3d;margin-bottom:12px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></span><div style="font-family:'Poppins';font-weight:600;font-size:14.5px;margin-bottom:5px;">Junk File Cleaner</div><div style="color:#8a7f74;font-size:12.5px;line-height:1.5;">Remove system junk, temp files, and clutter.</div></div>
+        <div data-reveal style="opacity:0;transform:translateY(24px);transition:all .7s cubic-bezier(.16,1,.3,1) .05s;background:#151009;border:1px solid rgba(242,106,27,.12);border-radius:14px;padding:18px;" style-hover="transform:translateY(-6px);border-color:rgba(242,106,27,.4);box-shadow:0 14px 32px rgba(242,106,27,.14);"><span style="display:inline-flex;color:#ff8a3d;margin-bottom:12px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span><div style="font-family:'Poppins';font-weight:600;font-size:14.5px;margin-bottom:5px;">Duplicate Finder</div><div style="color:#8a7f74;font-size:12.5px;line-height:1.5;">Find and remove duplicate files.</div></div>
+        <div data-reveal style="opacity:0;transform:translateY(24px);transition:all .7s cubic-bezier(.16,1,.3,1) .1s;background:#151009;border:1px solid rgba(242,106,27,.12);border-radius:14px;padding:18px;" style-hover="transform:translateY(-6px);border-color:rgba(242,106,27,.4);box-shadow:0 14px 32px rgba(242,106,27,.14);"><span style="display:inline-flex;color:#ff8a3d;margin-bottom:12px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v5h-5"/></svg></span><div style="font-family:'Poppins';font-weight:600;font-size:14.5px;margin-bottom:5px;">Cache Cleaner</div><div style="color:#8a7f74;font-size:12.5px;line-height:1.5;">Clear app cache and free up more space.</div></div>
+        <div data-reveal style="opacity:0;transform:translateY(24px);transition:all .7s cubic-bezier(.16,1,.3,1) .15s;background:#151009;border:1px solid rgba(242,106,27,.12);border-radius:14px;padding:18px;" style-hover="transform:translateY(-6px);border-color:rgba(242,106,27,.4);box-shadow:0 14px 32px rgba(242,106,27,.14);"><span style="display:inline-flex;color:#ff8a3d;margin-bottom:12px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span><div style="font-family:'Poppins';font-weight:600;font-size:14.5px;margin-bottom:5px;">Large File Finder</div><div style="color:#8a7f74;font-size:12.5px;line-height:1.5;">Find large files taking up valuable space.</div></div>
+        <div data-reveal style="opacity:0;transform:translateY(24px);transition:all .7s cubic-bezier(.16,1,.3,1) .1s;background:#151009;border:1px solid rgba(242,106,27,.12);border-radius:14px;padding:18px;" style-hover="transform:translateY(-6px);border-color:rgba(242,106,27,.4);box-shadow:0 14px 32px rgba(242,106,27,.14);"><span style="display:inline-flex;color:#ff8a3d;margin-bottom:12px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></span><div style="font-family:'Poppins';font-weight:600;font-size:14.5px;margin-bottom:5px;">Privacy Protection</div><div style="color:#8a7f74;font-size:12.5px;line-height:1.5;">Clear browsing data, logs, and traces.</div></div>
+        <div data-reveal style="opacity:0;transform:translateY(24px);transition:all .7s cubic-bezier(.16,1,.3,1) .15s;background:#151009;border:1px solid rgba(242,106,27,.12);border-radius:14px;padding:18px;" style-hover="transform:translateY(-6px);border-color:rgba(242,106,27,.4);box-shadow:0 14px 32px rgba(242,106,27,.14);"><span style="display:inline-flex;color:#ff8a3d;margin-bottom:12px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><div style="font-family:'Poppins';font-weight:600;font-size:14.5px;margin-bottom:5px;">Safe Review</div><div style="color:#8a7f74;font-size:12.5px;line-height:1.5;">Review everything before you delete.</div></div>
+        <div data-reveal style="opacity:0;transform:translateY(24px);transition:all .7s cubic-bezier(.16,1,.3,1) .2s;background:#151009;border:1px solid rgba(242,106,27,.12);border-radius:14px;padding:18px;" style-hover="transform:translateY(-6px);border-color:rgba(242,106,27,.4);box-shadow:0 14px 32px rgba(242,106,27,.14);"><span style="display:inline-flex;color:#ff8a3d;margin-bottom:12px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div style="font-family:'Poppins';font-weight:600;font-size:14.5px;margin-bottom:5px;">Scheduled Clean</div><div style="color:#8a7f74;font-size:12.5px;line-height:1.5;">Automate scans and cleanups.</div></div>
+        <div data-reveal style="opacity:0;transform:translateY(24px);transition:all .7s cubic-bezier(.16,1,.3,1) .25s;background:#151009;border:1px solid rgba(242,106,27,.12);border-radius:14px;padding:18px;" style-hover="transform:translateY(-6px);border-color:rgba(242,106,27,.4);box-shadow:0 14px 32px rgba(242,106,27,.14);"><span style="display:inline-flex;color:#ff8a3d;margin-bottom:12px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="14" height="10" rx="1.5"/><rect x="16" y="8" width="6" height="12" rx="1.5"/></svg></span><div style="font-family:'Poppins';font-weight:600;font-size:14.5px;margin-bottom:5px;">Multi-device Support</div><div style="color:#8a7f74;font-size:12.5px;line-height:1.5;">Available on all your devices.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BEFORE / AFTER ============ -->
+  <section style="max-width:1200px;margin:100px auto 0;padding:0 26px;">
+    <div data-reveal data-anim="diff" style="opacity:0;transform:translateY(30px);transition:all .9s cubic-bezier(.16,1,.3,1);padding:0;display:grid;grid-template-columns:.9fr 1.3fr auto 1.3fr auto;gap:34px;align-items:center;">
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:8px;font-family:'Poppins';font-weight:700;font-size:12px;letter-spacing:.18em;color:#f26a1b;text-transform:uppercase;margin-bottom:16px;"><span style="width:22px;height:1.5px;background:#f26a1b;"></span>Results</div>
+        <h2 style="font-family:'Poppins';font-weight:700;font-size:32px;line-height:1.1;letter-spacing:-.03em;margin:0 0 12px;">See the difference</h2>
+        <p style="color:#8a7f74;font-size:14px;margin:0 0 14px;">More space. Better performance.</p>
+        <div style="display:flex;gap:16px;font-size:13px;color:#c9beb3;"><span style="display:flex;align-items:center;gap:6px;"><span style="width:9px;height:9px;border-radius:50%;background:#f26a1b;"></span>Used Space</span><span style="display:flex;align-items:center;gap:6px;"><span style="width:9px;height:9px;border-radius:50%;background:#3a2f26;"></span>Free Space</span></div>
+      </div>
+      <div style="background:#151009;border:1px solid rgba(255,255,255,.05);border-radius:14px;padding:18px;">
+        <div style="font-family:'Poppins';font-weight:600;font-size:15px;margin-bottom:2px;">Before</div>
+        <div style="color:#8a7f74;font-size:12px;margin-bottom:12px;">128 GB Total Storage</div>
+        <div style="height:12px;border-radius:999px;background:#2a2019;overflow:hidden;"><div data-bar="before" style="height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#ff8a3d,#f26a1b);transition:width 1.5s cubic-bezier(.16,1,.3,1);"></div></div>
+        <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:13px;"><span style="color:#ff8a3d;font-weight:600;">85 GB Used</span><span style="color:#8a7f74;">43 GB Free</span></div>
+      </div>
+      <div style="width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(242,106,27,.4);display:flex;align-items:center;justify-content:center;color:#ff8a3d;">→</div>
+      <div style="background:#151009;border:1px solid rgba(255,255,255,.05);border-radius:14px;padding:18px;">
+        <div style="font-family:'Poppins';font-weight:600;font-size:15px;margin-bottom:2px;">After</div>
+        <div style="color:#8a7f74;font-size:12px;margin-bottom:12px;">128 GB Total Storage</div>
+        <div style="height:12px;border-radius:999px;background:#2a2019;overflow:hidden;"><div data-bar="after" style="height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#ff8a3d,#f26a1b);transition:width 1.5s cubic-bezier(.16,1,.3,1) .25s;"></div></div>
+        <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:13px;"><span style="color:#ff8a3d;font-weight:600;">38 GB Used</span><span style="color:#8a7f74;">90 GB Free</span></div>
+      </div>
+      <div style="text-align:center;"><div style="font-family:'Poppins';font-weight:800;font-size:30px;color:#ff8a3d;line-height:1;">+<span data-count="rec">0</span> GB</div><div style="color:#8a7f74;font-size:13px;margin-top:4px;">Recovered</div></div>
+    </div>
+  </section>
+
+  <!-- ============ SECURITY + PRICING ============ -->
+  <section id="security" style="max-width:1200px;margin:100px auto 0;padding:0 26px;">
+    <div data-reveal style="opacity:0;transform:translateY(30px);transition:all .9s cubic-bezier(.16,1,.3,1);background:radial-gradient(90% 120% at 12% 40%, #1a0f07, #0c0806);border:1px solid rgba(242,106,27,.12);border-radius:24px;padding:56px;display:grid;grid-template-columns:1.1fr 1.5fr;gap:56px;align-items:center;">
+      <div>
+        <div style="position:relative;width:150px;height:150px;margin-bottom:24px;">
+          <div style="position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(242,106,27,.3);animation:vc-spin 14s linear infinite;"></div>
+          <div style="position:absolute;inset:14px;border-radius:50%;border:1px solid rgba(242,106,27,.2);animation:vc-spinRev 10s linear infinite;"></div>
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ff8a3d;"><svg width="52" height="52" viewBox="0 0 24 24" fill="rgba(242,106,27,.15)" stroke="currentColor" stroke-width="1.4"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        </div>
+        <div style="display:inline-flex;align-items:center;gap:8px;font-family:'Poppins';font-weight:700;font-size:12px;letter-spacing:.18em;color:#f26a1b;text-transform:uppercase;margin-bottom:16px;"><span style="width:22px;height:1.5px;background:#f26a1b;"></span>Security</div><h2 style="font-family:'Poppins';font-weight:700;font-size:32px;line-height:1.08;letter-spacing:-.03em;margin:0 0 20px;">Your data is safe. You are in control.</h2>
+        <div style="display:flex;flex-direction:column;gap:12px;font-size:14px;color:#c9beb3;">
+          <div style="display:flex;gap:10px;align-items:center;"><span style="color:#ff8a3d;">✦</span>Review every item before deletion.</div>
+          <div style="display:flex;gap:10px;align-items:center;"><span style="color:#ff8a3d;">✦</span>We never delete important system files.</div>
+          <div style="display:flex;gap:10px;align-items:center;"><span style="color:#ff8a3d;">✦</span>Your data never leaves your device.</div>
+          <div style="display:flex;gap:10px;align-items:center;"><span style="color:#ff8a3d;">✦</span>Bank-level security and privacy.</div>
+        </div>
+      </div>
+      <div id="pricing" data-tiltgroup style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch;">
+        <div style="background:#151009;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:22px;display:flex;flex-direction:column;">
+          <div style="font-family:'Poppins';font-weight:600;font-size:15px;margin-bottom:8px;">Free</div>
+          <div style="font-family:'Poppins';font-weight:800;font-size:32px;">$0</div>
+          <div style="color:#8a7f74;font-size:12px;margin-bottom:16px;">Forever</div>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#c9beb3;flex:1;"><span>Basic junk cleaning</span><span>Up to 2 GB cleanable</span><span>Manual scan</span></div>
+          <a href="#download" style="margin-top:18px;text-align:center;border:1px solid rgba(242,106,27,.4);color:#f3ede6;font-weight:600;font-size:14px;padding:11px;border-radius:10px;transition:all .25s;" style-hover="background:rgba(242,106,27,.12);">Get Started</a>
+        </div>
+        <div style="position:relative;background:linear-gradient(180deg,#1d1108,#140c07);border:1.5px solid #f26a1b;border-radius:16px;padding:22px;display:flex;flex-direction:column;box-shadow:0 16px 44px rgba(242,106,27,.22);">
+          <span style="position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:linear-gradient(180deg,#ff8a3d,#f26a1b);color:#150a03;font-weight:700;font-size:11px;padding:5px 14px;border-radius:999px;z-index:2;">Most Popular</span>
+          <span style="position:absolute;inset:0;border-radius:16px;overflow:hidden;pointer-events:none;"><span style="position:absolute;top:0;left:0;width:38%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);animation:vc-shimmer 5s ease-in-out 1.2s infinite;"></span></span>
+          <div style="font-family:'Poppins';font-weight:600;font-size:15px;margin-bottom:8px;">Pro</div>
+          <div style="font-family:'Poppins';font-weight:800;font-size:32px;">$19.99<span style="font-size:13px;color:#8a7f74;font-weight:500;"> /year</span></div>
+          <div style="height:16px;"></div>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#e8ddce;flex:1;"><span>Unlimited cleaning</span><span>Advanced scan engine</span><span>Auto clean &amp; schedule</span><span>Priority support</span></div>
+          <a href="#download" style="margin-top:18px;text-align:center;background:linear-gradient(180deg,#ff8a3d,#f26a1b);color:#150a03;font-weight:700;font-size:14px;padding:11px;border-radius:10px;transition:transform .25s;" style-hover="transform:translateY(-2px);">Start Pro Trial</a>
+        </div>
+        <div style="background:#151009;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:22px;display:flex;flex-direction:column;">
+          <div style="font-family:'Poppins';font-weight:600;font-size:15px;margin-bottom:8px;">Family</div>
+          <div style="font-family:'Poppins';font-weight:800;font-size:32px;">$29.99<span style="font-size:13px;color:#8a7f74;font-weight:500;"> /year</span></div>
+          <div style="height:16px;"></div>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#c9beb3;flex:1;"><span>Up to 5 devices</span><span>All Pro features</span><span>Manage devices easily</span><span>Priority support</span></div>
+          <a href="#download" style="margin-top:18px;text-align:center;border:1px solid rgba(242,106,27,.4);color:#f3ede6;font-weight:600;font-size:14px;padding:11px;border-radius:10px;transition:all .25s;" style-hover="background:rgba(242,106,27,.12);">Choose Family</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section style="max-width:1200px;margin:100px auto 0;padding:0 26px;">
+    <div data-reveal style="opacity:0;transform:translateY(24px);transition:all .8s cubic-bezier(.16,1,.3,1);text-align:center;max-width:600px;margin:0 auto 52px;">
+      <div style="display:inline-flex;align-items:center;gap:10px;font-family:'Poppins';font-weight:700;font-size:12px;letter-spacing:.18em;color:#f26a1b;text-transform:uppercase;margin-bottom:16px;"><span style="width:24px;height:1.5px;background:#f26a1b;"></span>Loved worldwide<span style="width:24px;height:1.5px;background:#f26a1b;"></span></div>
+      <h2 style="font-family:'Poppins';font-weight:700;font-size:40px;line-height:1.08;letter-spacing:-.03em;margin:0;">Trusted by millions</h2>
+    </div>
+    <div data-tiltgroup style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;">
+      <div data-reveal style="opacity:0;transform:translateY(24px);transition:all .7s cubic-bezier(.16,1,.3,1);background:#120d0a;border:1px solid rgba(242,106,27,.12);border-radius:16px;padding:20px;" style-hover="transform:translateY(-6px);border-color:rgba(242,106,27,.35);"><div style="color:#ff8a3d;font-size:13px;margin-bottom:12px;">★★★★★</div><p style="font-size:14px;line-height:1.55;color:#d8cdc0;margin:0 0 16px;">"VoidClean helped me free up 60 GB in minutes. Incredible!"</p><div style="display:flex;align-items:center;gap:10px;"><span style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#f26a1b,#8a3608);"></span><div><div style="font-size:13px;font-weight:600;">James L.</div><div style="color:#8a7f74;font-size:12px;">Designer</div></div></div></div>
+      <div data-reveal style="opacity:0;transform:translateY(24px);transition:all .7s cubic-bezier(.16,1,.3,1) .07s;background:#120d0a;border:1px solid rgba(242,106,27,.12);border-radius:16px;padding:20px;" style-hover="transform:translateY(-6px);border-color:rgba(242,106,27,.35);"><div style="color:#ff8a3d;font-size:13px;margin-bottom:12px;">★★★★★</div><p style="font-size:14px;line-height:1.55;color:#d8cdc0;margin:0 0 16px;">"Finally, a cleaner that actually works and is 100% safe."</p><div style="display:flex;align-items:center;gap:10px;"><span style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#ff8a3d,#a53f08);"></span><div><div style="font-size:13px;font-weight:600;">Sophie M.</div><div style="color:#8a7f74;font-size:12px;">Photographer</div></div></div></div>
+      <div data-reveal style="opacity:0;transform:translateY(24px);transition:all .7s cubic-bezier(.16,1,.3,1) .14s;background:#120d0a;border:1px solid rgba(242,106,27,.12);border-radius:16px;padding:20px;" style-hover="transform:translateY(-6px);border-color:rgba(242,106,27,.35);"><div style="color:#ff8a3d;font-size:13px;margin-bottom:12px;">★★★★★</div><p style="font-size:14px;line-height:1.55;color:#d8cdc0;margin:0 0 16px;">"Cleaned faster than before. Highly recommended!"</p><div style="display:flex;align-items:center;gap:10px;"><span style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#d4560f,#6b2a06);"></span><div><div style="font-size:13px;font-weight:600;">Marcus T.</div><div style="color:#8a7f74;font-size:12px;">Developer</div></div></div></div>
+      <div data-reveal style="opacity:0;transform:translateY(24px);transition:all .7s cubic-bezier(.16,1,.3,1) .21s;background:linear-gradient(160deg,#1c1108,#120d0a);border:1px solid rgba(242,106,27,.25);border-radius:16px;padding:20px;" style-hover="transform:translateY(-6px);border-color:rgba(242,106,27,.5);"><div style="color:#ff8a3d;font-size:13px;margin-bottom:12px;">★★★★★</div><p style="font-size:14px;line-height:1.55;color:#e8ddce;margin:0 0 16px;">"My laptop feels new again. Highly recommended!"</p><div style="display:flex;align-items:center;gap:10px;"><span style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#ff8a3d,#8a3608);"></span><div><div style="font-size:13px;font-weight:600;">Daniel K.</div><div style="color:#8a7f74;font-size:12px;">Developer</div></div></div></div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section id="download" style="max-width:1200px;margin:100px auto 0;padding:0 26px;">
+    <div data-reveal style="opacity:0;transform:translateY(30px);transition:all .9s cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden;background:linear-gradient(120deg,#150c06,#0a0705);border:1px solid rgba(242,106,27,.16);border-radius:24px;padding:72px 56px;min-height:480px;">
+      <div style="position:absolute;right:2%;top:50%;transform:translateY(-50%);width:460px;height:460px;max-width:46%;pointer-events:none;">
+        <video data-hero src="assets/blackhole.webm" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:contain;opacity:.9;animation:vc-breathe 9s ease-in-out infinite;"></video>
+      </div>
+      <div style="position:relative;max-width:560px;">
+        <div style="display:inline-flex;align-items:center;gap:8px;font-family:'Poppins';font-weight:700;font-size:12px;letter-spacing:.18em;color:#f26a1b;text-transform:uppercase;margin-bottom:16px;"><span style="width:22px;height:1.5px;background:#f26a1b;"></span>Get started</div>
+        <h2 style="font-family:'Poppins';font-weight:800;font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-.03em;margin:0 0 22px;">Don't let junk consume your space. <span style="color:#f26a1b;">Take it back. For good.</span></h2>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:22px;">
+          <a href="#top" style="display:inline-flex;align-items:center;gap:9px;background:linear-gradient(180deg,#ff8a3d,#f26a1b);color:#150a03;font-weight:700;font-size:16px;padding:15px 26px;border-radius:13px;box-shadow:0 10px 30px rgba(242,106,27,.4);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s;" style-hover="transform:translateY(-3px);box-shadow:0 16px 40px rgba(242,106,27,.6);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>Download for Free</a>
+          <a href="#features" style="display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.04);border:1px solid rgba(242,106,27,.28);color:#f3ede6;font-weight:600;font-size:16px;padding:15px 24px;border-radius:13px;transition:all .25s;" style-hover="background:rgba(242,106,27,.12);border-color:rgba(242,106,27,.6);transform:translateY(-3px);">See All Features</a>
+        </div>
+        <div style="display:flex;gap:22px;color:#8a7f74;font-size:13px;flex-wrap:wrap;">
+          <span>▪ Windows</span><span>▪ macOS</span><span>▪ iOS</span><span>▪ Android</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer style="max-width:1200px;margin:130px auto 0;padding:64px 26px 44px;border-top:1px solid rgba(255,255,255,.06);display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:26px;">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;font-family:'Poppins';font-weight:700;font-size:19px;margin-bottom:12px;"><span style="width:24px;height:24px;border-radius:50%;background:conic-gradient(from 0deg,#ff8a3d,#f26a1b,#8a3608,#ff8a3d);display:inline-flex;align-items:center;justify-content:center;"><span style="width:8px;height:8px;border-radius:50%;background:#0a0705;"></span></span>VoidClean</div>
+      <p style="color:#8a7f74;font-size:13px;line-height:1.6;max-width:230px;">The smart way to clean, optimize, and reclaim your storage.</p>
+    </div>
+    <div><div style="font-family:'Poppins';font-weight:600;font-size:14px;margin-bottom:12px;">Product</div><div style="display:flex;flex-direction:column;gap:9px;font-size:13px;"><a href="#dashboard" style="color:#8a7f74;" style-hover="color:#ff8a3d;">Overview</a><a href="#features" style="color:#8a7f74;" style-hover="color:#ff8a3d;">Features</a><a href="#pricing" style="color:#8a7f74;" style-hover="color:#ff8a3d;">Pricing</a><a href="#download" style="color:#8a7f74;" style-hover="color:#ff8a3d;">Download</a></div></div>
+    <div><div style="font-family:'Poppins';font-weight:600;font-size:14px;margin-bottom:12px;">Resources</div><div style="display:flex;flex-direction:column;gap:9px;font-size:13px;"><a href="#" style="color:#8a7f74;" style-hover="color:#ff8a3d;">Blog</a><a href="#" style="color:#8a7f74;" style-hover="color:#ff8a3d;">Help Center</a><a href="#" style="color:#8a7f74;" style-hover="color:#ff8a3d;">Guides</a><a href="#" style="color:#8a7f74;" style-hover="color:#ff8a3d;">System Requirements</a></div></div>
+    <div><div style="font-family:'Poppins';font-weight:600;font-size:14px;margin-bottom:12px;">Company</div><div style="display:flex;flex-direction:column;gap:9px;font-size:13px;"><a href="#" style="color:#8a7f74;" style-hover="color:#ff8a3d;">About Us</a><a href="#" style="color:#8a7f74;" style-hover="color:#ff8a3d;">Careers</a><a href="#" style="color:#8a7f74;" style-hover="color:#ff8a3d;">Contact</a><a href="#" style="color:#8a7f74;" style-hover="color:#ff8a3d;">Press</a></div></div>
+    <div><div style="font-family:'Poppins';font-weight:600;font-size:14px;margin-bottom:12px;">Legal</div><div style="display:flex;flex-direction:column;gap:9px;font-size:13px;"><a href="#" style="color:#8a7f74;" style-hover="color:#ff8a3d;">Privacy Policy</a><a href="#" style="color:#8a7f74;" style-hover="color:#ff8a3d;">Terms of Service</a><a href="#" style="color:#8a7f74;" style-hover="color:#ff8a3d;">Refund Policy</a><a href="#" style="color:#8a7f74;" style-hover="color:#ff8a3d;">EULA</a></div></div>
+  </footer>
+  <div style="max-width:1200px;margin:0 auto;padding:0 26px 40px;color:#5a4d42;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
+    <span style="display:inline-flex;align-items:center;gap:8px;">Designed &amp; built by <a href="https://github.com/J12003LPZ" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:#c9beb3;font-weight:600;" style-hover="color:#ff8a3d;"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.85 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.46-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.480-.01 2.81 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>Leonardo Lopez</a></span>
+    <span>© 2026 VoidClean. All rights reserved.</span>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  rootRef = React.createRef();
+  done = {};
+
+  countUp(key, to, dur, dec) {
+    if (this.done['c_' + key]) return;
+    this.done['c_' + key] = true;
+    const el = this.rootRef.current && this.rootRef.current.querySelector('[data-count="' + key + '"]');
+    if (!el) return;
+    const start = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / dur);
+      const e = 1 - Math.pow(1 - t, 3);
+      el.textContent = (to * e).toFixed(dec);
+      if (t < 1) requestAnimationFrame(step);
+      else el.textContent = to.toFixed(dec);
+    };
+    requestAnimationFrame(step);
+  }
+
+  drawDonut() {
+    if (this.done.donut) return;
+    this.done.donut = true;
+    const root = this.rootRef.current;
+    if (!root) return;
+    root.querySelectorAll('[data-arc]').forEach((el, i) => {
+      setTimeout(() => { el.style.strokeDashoffset = '0'; }, 200 + i * 170);
+    });
+  }
+
+  animateBars() {
+    if (this.done.bars) return;
+    this.done.bars = true;
+    const root = this.rootRef.current;
+    if (!root) return;
+    const b = root.querySelector('[data-bar="before"]');
+    const a = root.querySelector('[data-bar="after"]');
+    if (b) b.style.width = '66.4%';
+    if (a) a.style.width = '29.7%';
+  }
+
+  trigger(name) {
+    if (name === 'scan') { this.countUp('scan', 23.6, 1800, 1); this.drawDonut(); }
+    if (name === 'diff') { this.countUp('rec', 47, 1500, 0); this.animateBars(); }
+  }
+
+  componentDidMount() {
+    const root = this.rootRef.current;
+    if (!root) return;
+    this.io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          const el = e.target;
+          el.style.opacity = '1';
+          el.style.transform = 'none';
+          const a = el.dataset.anim;
+          if (a) this.trigger(a);
+          this.io.unobserve(el);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    root.querySelectorAll('[data-reveal]').forEach((el) => this.io.observe(el));
+    this.countUp('hero', 75, 1700, 0);
+    root.querySelectorAll('[data-hero]').forEach((v) => this.setupHeroVideo(v));
+    this.initFX(root);
+  }
+
+  initFX(root) {
+    this._cleanup = [];
+    const on = (t, ev, fn, o) => { t.addEventListener(ev, fn, o); this._cleanup.push(() => t.removeEventListener(ev, fn, o)); };
+
+    // floating embers
+    const layer = root.querySelector('[data-particles]');
+    if (layer) {
+      for (let i = 0; i < 26; i++) {
+        const p = document.createElement('span');
+        const s = 2 + Math.random() * 3;
+        const o = (0.12 + Math.random() * 0.3).toFixed(2);
+        p.style.cssText = 'position:absolute;bottom:-12px;left:' + (Math.random() * 100).toFixed(2) + '%;width:' + s.toFixed(1) + 'px;height:' + s.toFixed(1) + 'px;border-radius:50%;background:#ff8a3d;box-shadow:0 0 6px rgba(242,106,27,.8);--o:' + o + ';opacity:0;animation:vc-drift ' + (7 + Math.random() * 8).toFixed(1) + 's linear ' + (Math.random() * 8).toFixed(1) + 's infinite;';
+        layer.appendChild(p);
+      }
+    }
+
+    // scroll progress
+    const bar = root.querySelector('[data-progress]');
+    const onScroll = () => {
+      const se = document.scrollingElement || document.documentElement;
+      const max = se.scrollHeight - se.clientHeight;
+      if (bar) bar.style.width = (max > 0 ? (se.scrollTop / max) * 100 : 0) + '%';
+    };
+    on(window, 'scroll', onScroll, { passive: true });
+    onScroll();
+
+    // hero parallax (safe layers only)
+    const hero = root.querySelector('#top');
+    const glow = root.querySelector('[data-glow]');
+    const amb = root.querySelector('[data-amb]');
+    if (hero) {
+      const move = (e) => {
+        const r = hero.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        if (glow) glow.style.transform = 'translate(' + (x * 34).toFixed(1) + 'px,' + (y * 34).toFixed(1) + 'px)';
+        if (amb) amb.style.transform = 'translate(' + (x * -26).toFixed(1) + 'px,' + (y * -26).toFixed(1) + 'px)';
+      };
+      const reset = () => { if (glow) glow.style.transform = ''; if (amb) amb.style.transform = ''; };
+      on(hero, 'mousemove', move); on(hero, 'mouseleave', reset);
+    }
+
+    // magnetic buttons
+    [...root.querySelectorAll('a')].filter((a) => getComputedStyle(a).backgroundImage.includes('gradient')).forEach((btn) => {
+      const move = (e) => {
+        const r = btn.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        btn.style.transform = 'translate(' + (x * 10).toFixed(1) + 'px,' + (y * 8 - 3).toFixed(1) + 'px)';
+      };
+      const reset = () => { btn.style.transform = ''; };
+      on(btn, 'mousemove', move); on(btn, 'mouseleave', reset);
+    });
+
+    // 3D tilt on cards
+    root.querySelectorAll('[data-tiltgroup]').forEach((g) => {
+      [...g.children].forEach((card) => {
+        card.setAttribute('data-tiltwrap', '');
+        const move = (e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = 'perspective(700px) rotateX(' + (-y * 7).toFixed(2) + 'deg) rotateY(' + (x * 9).toFixed(2) + 'deg) translateY(-6px) scale(1.02)';
+        };
+        const reset = () => { card.style.transform = ''; };
+        on(card, 'mousemove', move); on(card, 'mouseleave', reset);
+      });
+    });
+  }
+
+  setupHeroVideo(v) {
+    if (!v) return;
+    v.muted = true;
+    v.loop = true;
+    const play = () => v.play().catch(() => {});
+    v.addEventListener('loadedmetadata', play);
+    v.addEventListener('ended', play);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); });
+    play();
+  }
+
+  componentWillUnmount() { if (this.io) this.io.disconnect(); if (this._cleanup) this._cleanup.forEach((fn) => fn()); }
+
+  renderVals() {
+    return { rootRef: this.rootRef };
+  }
+}
+</script>
+</body>
+</html>

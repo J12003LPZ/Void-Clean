@@ -1,0 +1,10 @@
+.git/
+.vercel/
+node_modules/
+assets/
+uploads/
+.thumbnail
+VoidClean.dc.html
+support.js
+*.log
+*.pid
